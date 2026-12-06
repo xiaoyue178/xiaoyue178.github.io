@@ -1,0 +1,71 @@
+/* 短片《眼镜》——短视频编导板块 · 详情页样式（绿色主色） */
+.glasses{
+  --green:#1c7a52;--green-deep:#125b3c;--green-soft:#f1f8f3;--green-line:#cfe6d8;
+  display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);
+  gap:clamp(30px,4.4vw,84px);align-items:start;
+  max-width:1450px;margin:clamp(26px,4.6vw,64px) auto clamp(58px,7vw,112px);
+  padding:0 var(--pad);
+}
+.glasses-text{position:sticky;top:44px}
+.glasses .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--green)}
+.glasses .back:before{content:"";width:16px;height:1px;background:currentColor;transition:width .25s ease}
+.glasses .back:hover:before{width:24px}
+
+.kicker{display:flex;align-items:center;gap:9px;margin:clamp(30px,4.4vw,54px) 0 0;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--green)}
+.kicker:before{content:"";width:22px;height:1px;background:currentColor}
+
+.glasses h1{margin:14px 0 0;font:800 clamp(38px,4.9vw,72px)/1.06 inherit;letter-spacing:-.065em;color:#101827}
+
+.tagline{margin:clamp(22px,2.6vw,32px) 0 0;padding:17px 19px 18px;border-left:3px solid var(--green);border-radius:0 5px 5px 0;background:var(--green-soft);color:var(--green-deep);font-size:clamp(15.5px,1.28vw,19px);font-weight:600;line-height:1.85;letter-spacing:-.01em;text-wrap:pretty}
+.tagline span{display:block;margin-bottom:6px;font-size:11.5px;font-weight:600;letter-spacing:.18em;color:#5d8b74}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:clamp(24px,2.8vw,34px) 0 0;padding:18px 0 0;border-top:1px solid #e6ece8}
+.facts div{margin:0}
+.facts dt{margin:0 0 3px;font-size:11.5px;letter-spacing:.12em;color:#7b8a80}
+.facts dd{margin:0;font-size:14.5px;font-weight:600;color:#1d2a35;font-variant-numeric:tabular-nums}
+
+.copy{margin:clamp(20px,2.4vw,28px) 0 0;font-size:16px;line-height:1.95;color:#3d4a56;text-wrap:pretty}
+.sub-head{margin:clamp(26px,3vw,34px) 0 0;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--green)}
+.sub-head + .copy{margin-top:11px}
+.copy + .copy{margin-top:14px}
+.copy b{color:#16202c}
+
+.pan{display:inline-flex;align-items:center;gap:11px;margin:clamp(28px,3.4vw,38px) 0 0;padding:15px 24px;border-radius:5px;background:var(--green);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;box-shadow:0 1px 0 #ffffff40 inset,0 6px 16px -8px #1c7a5280;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.pan:hover{background:var(--green-deep);transform:translateY(-1px);box-shadow:0 1px 0 #ffffff33 inset,0 12px 22px -10px #125b3c99}
+.pan:active{transform:translateY(0)}
+.pan i{width:17px;height:17px;display:grid;place-items:center;font-style:normal;font-size:15px;transition:transform .2s ease}
+.pan:hover i{transform:translate(2px,-2px)}
+.pan-note{margin:11px 0 0;font-size:12.5px;letter-spacing:.02em;color:#7c8a81}
+.pan-note b{color:var(--green-deep);font-variant-numeric:tabular-nums;letter-spacing:.12em}
+
+/* 右侧剧照 */
+.glasses-stills{margin:0}
+.still{margin:0}
+.shot{position:relative;overflow:hidden;background:#eef1f2}
+.still img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.still:hover img{transform:scale(1.025)}
+.still-wide .shot{box-shadow:0 20px 44px -30px #14212e59}
+/* 取景框角标：呼应编导视角 */
+.still-wide .shot:before,.still-wide .shot:after{content:"";position:absolute;width:19px;height:19px;border:0 solid var(--green);opacity:.9;pointer-events:none}
+.still-wide .shot:before{top:11px;left:11px;border-top-width:2px;border-left-width:2px}
+.still-wide .shot:after{right:11px;bottom:11px;border-right-width:2px;border-bottom-width:2px}
+.still figcaption{display:flex;align-items:baseline;gap:11px;margin-top:9px;font-size:13px;line-height:1.5;color:#5f6d62}
+.still figcaption b{font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;color:var(--green);font-variant-numeric:tabular-nums}
+.still-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.5vw,24px) clamp(14px,1.6vw,26px);margin-top:clamp(22px,2.6vw,34px)}
+.still-pair .still figcaption{margin-top:7px;font-size:12.5px}
+.still-pair .still figcaption b{font-size:11.5px}
+
+.glasses-note{grid-column:1/-1;margin:clamp(30px,3.6vw,46px) 0 0;padding-top:16px;border-top:1px solid #e6ece8;font-size:12.5px;color:#7c8a81}
+
+@media(max-width:980px){
+  .glasses{grid-template-columns:1fr;gap:34px}
+  .glasses-text{position:static}
+  .facts{max-width:420px}
+  .pan{width:100%;justify-content:center}
+}
+@media(max-width:560px){
+  .still-pair{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .pan,.pan i,.glasses .back:before{transition:none}
+}

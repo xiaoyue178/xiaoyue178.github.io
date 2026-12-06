@@ -1,0 +1,93 @@
+#filmmaking {
+  --film-green: #355e4f;
+  min-width: 1200px;
+  color: #1a1a1a;
+  background: #fff;
+}
+#filmmaking .coding-heading { padding-top: 58px; }
+#filmmaking .coding-heading h2 {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(38px, 3.8vw, 62px);
+  color: #1a1a1a;
+  letter-spacing: -.045em;
+}
+.film-project {
+  display: grid;
+  grid-template-columns: minmax(390px, .94fr) minmax(0, 1.5fr);
+  gap: clamp(40px, 4vw, 76px);
+  align-items: start;
+  width: min(1780px, calc(100% - 104px));
+  margin: 0 auto;
+  padding: 54px 0 70px;
+}
+.film-heading { margin-bottom: 53px; }
+.film-heading h3 {
+  font-size: clamp(42px, 4vw, 64px);
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -.06em;
+  line-height: 1.1;
+}
+.film-story {
+  border: 2px solid #1a1a1a;
+  padding: 30px 28px 25px;
+  position: relative;
+}
+.film-story > h4 {
+  position: absolute;
+  top: -37px;
+  left: 22px;
+  font-size: 17px;
+  margin: 0;
+}
+.film-story > h4 span {
+  display: inline-block;
+  background: #e3ece5;
+  color: #1a1a1a;
+  padding: 3px 8px;
+}
+#filmmaking .handle { border-color: #1a1a1a; background: #fff; }
+.film-story p { font-size: 17px; line-height: 1.95; text-wrap: pretty; }
+.film-method { background: #e3ece5; padding: 19px 21px 22px; margin-top: 25px; }
+.film-method h5 { font-size: 18px; color: #1a1a1a; margin: 0 0 8px; }
+.film-media { width: min(100%, 360px); justify-self: center; }
+.film-frames { display: grid; gap: 12px; }
+/* Clip the screen-capture margins while keeping the source pixels untouched. */
+.film-frame {
+  position: relative;
+  aspect-ratio: 1688 / 948;
+  overflow: hidden;
+}
+.film-frame img { position: absolute; height: auto; max-width: none; }
+.discovery-frame img {
+  width: calc(1916 / 1688 * 100%);
+  left: calc(-114 / 1688 * 100%);
+  top: calc(-78 / 948 * 100%);
+}
+.title-frame img, .cracks-frame img {
+  width: calc(1828 / 1688 * 100%);
+  left: calc(-70 / 1688 * 100%);
+  top: calc(-54 / 948 * 100%);
+}
+.film-download { margin-top: 17px; }
+.film-cloud {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  background: #355e4f;
+  border: 1px solid #355e4f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 4px;
+}
+.film-cloud:hover { background: #26483b; }
+.film-download p { margin-top: 9px; font-size: 14px; color: #50655a; text-align: center; }
+.film-download p span { font-family: Arial, sans-serif; font-weight: 600; margin-left: 8px; }
+@media(min-width:1650px) {
+  .film-story p { font-size: 19px; }
+  .film-project { padding-top: 65px; }
+}

@@ -1,0 +1,5 @@
+(()=>{
+const dialog=document.querySelector('#newyear-dialog'),expanded=dialog.querySelector('.expanded-screen');let returnFocus;
+document.querySelectorAll('#newyear [data-image]').forEach(button=>button.addEventListener('click',()=>{returnFocus=button;document.querySelector('#newyear-dialog-title').textContent=button.dataset.label;const image=document.createElement('img');image.src='soul-newyear/assets/'+button.dataset.image;image.alt=button.dataset.label;expanded.replaceChildren(image);expanded.scrollTop=0;dialog.showModal();document.querySelector('#newyear-close-dialog').focus()}));
+document.querySelector('#newyear-close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close()});dialog.addEventListener('close',()=>{expanded.replaceChildren();returnFocus?.focus()});
+})();

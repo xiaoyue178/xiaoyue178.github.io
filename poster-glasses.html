@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>短片《眼镜》海报</title>
+<style>
+  /* 竖版 2:3 电影海报，1440 × 2160 */
+  @page { margin: 0 }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#000}
+  .poster{
+    position:relative;width:1440px;height:2160px;overflow:hidden;
+    background:#050706;
+    color:#f2f0ea;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+
+  /* 主视觉：成片裂纹镜片特写 */
+  .key{
+    position:absolute;left:0;top:576px;width:1440px;height:980px;
+    object-fit:cover;object-position:50% 46%;
+    filter:brightness(.82) saturate(.46) contrast(1.2);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 23%,#000 86%,transparent 100%);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 23%,#000 86%,transparent 100%);
+  }
+  /* 压暗与冷绿调 */
+  .veil{
+    position:absolute;left:0;top:576px;width:1440px;height:980px;pointer-events:none;
+    background:
+      radial-gradient(62% 48% at 50% 44%,#00000000 0%,#0407068c 70%,#050706ee 100%),
+      linear-gradient(180deg,#040605 0%,#04060588 10%,#04060500 26%,#04060500 74%,#04060577 92%,#040605 100%),
+      linear-gradient(90deg,#06301f2e,#062e1d1a 45%,#06301f2e);
+  }
+
+  /* 颗粒 */
+  .grain{
+    position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.6'/></svg>");
+  }
+
+  .top{
+    position:absolute;top:104px;left:0;right:0;text-align:center;
+    font-size:15px;letter-spacing:.42em;color:#63bf94;font-weight:600;
+  }
+  .top span{color:#3d5a4c;margin:0 .9em}
+
+  .title{
+    position:absolute;top:158px;left:0;right:0;text-align:center;
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-weight:900;font-size:322px;line-height:1;letter-spacing:.04em;
+    color:#f7f5ef;text-indent:.04em;
+    text-shadow:0 0 80px #000000aa,0 6px 30px #00000066;
+  }
+  .en{
+    position:absolute;top:520px;left:0;right:0;text-align:center;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:17px;letter-spacing:.56em;text-indent:.56em;color:#94a29b;
+  }
+  .rule{
+    position:absolute;top:566px;left:50%;transform:translateX(-50%);
+    width:104px;height:2px;background:#2f8f66;
+  }
+
+  .tag{
+    position:absolute;top:1672px;left:0;right:0;text-align:center;
+    font-size:27px;line-height:1.9;letter-spacing:.1em;color:#e8e5de;text-indent:.1em;
+  }
+  .tag b{color:#7fcea9}
+  .tag em{font-style:normal;color:#7bcdA5}
+
+  .byline{
+    position:absolute;top:1752px;left:0;right:0;text-align:center;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:11px;letter-spacing:.44em;text-indent:.44em;color:#5a6f63;
+  }
+  .credits{
+    position:absolute;bottom:158px;left:96px;right:96px;
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-top:20px;border-top:1px solid #1d2a24;
+    font-size:12.5px;letter-spacing:.18em;color:#77867e;
+  }
+  .credits b{color:#ccd6d0;font-weight:600;letter-spacing:.14em}
+  .credits span{white-space:nowrap}
+  .bottom-line{
+    position:absolute;bottom:104px;left:0;right:0;text-align:center;
+    color:#50695c;font-size:10.5px;letter-spacing:.46em;text-indent:.46em;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <img class="key" src="assets/poster-key.jpg" alt="戴着一副镜片碎裂的眼镜的男生，正对镜头">
+  <div class="veil"></div>
+  <div class="grain"></div>
+
+  <p class="top">短片<span>·</span>默片</p>
+  <h1 class="title">眼镜</h1>
+  <p class="en">THE GLASSES</p>
+  <i class="rule"></i>
+
+  <p class="tag">试卷、笔尖、挂钟，<em>都不太对劲了。</em></p>
+
+  <p class="byline">A SHORT FILM BY WANG XIAOYUE</p>
+  <div class="credits">
+    <span><b>编导</b>　王小玥</span>
+    <span>东北师范大学　传媒科学学院</span>
+    <span>3′31″　<b>2021</b></span>
+  </div>
+  <p class="bottom-line">NO DIALOGUE · NO SUBTITLES</p>
+</div>
+</body>
+</html>

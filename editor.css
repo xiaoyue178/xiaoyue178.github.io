@@ -1,0 +1,47 @@
+.editor-bar {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  color: #26483b;
+  background: #fff;
+  border: 1px solid #b8cdbf;
+  border-radius: 8px;
+  box-shadow: 0 5px 24px #1833271f;
+  font: 14px/1.45 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.editor-bar button {
+  padding: 8px 13px;
+  border: 1px solid #c4d0c8;
+  border-radius: 5px;
+  background: #fff;
+  color: #355e4f;
+  font-size: 14px;
+}
+.editor-bar button.primary { background: #355e4f; color: #fff; border-color: #355e4f; }
+.editor-bar button:disabled { opacity: .5; cursor: default; }
+.editor-bar [hidden] { display: none; }
+.editor-status { max-width: 370px; padding: 0 5px; }
+.editor-status:empty { display: none; }
+body.text-editing [data-edit-id] {
+  outline: 1px dashed #719783;
+  outline-offset: 4px;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  pointer-events: auto;
+  min-width: .5em;
+}
+body.text-editing [data-edit-id]:focus {
+  outline: 2px solid #355e4f;
+  background-color: #cde5d536;
+}
+[data-edit-id] { white-space: pre-line; }
+.signature .editable-fragment { color: inherit; }
+body.text-editing .hello { pointer-events: auto; }
+body.text-editing .hang .sleeve { cursor: default; touch-action: auto; }
+@media print { .editor-bar { display: none; } }

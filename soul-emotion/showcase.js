@@ -1,0 +1,5 @@
+(()=>{
+const dialog=document.querySelector('#emotion-dialog'),expanded=dialog.querySelector('.expanded-screen');let returnFocus;
+document.querySelectorAll('#emotion [data-image]').forEach(button=>button.addEventListener('click',()=>{returnFocus=button;const isActivity=button.dataset.image==='activity-full.png';document.querySelector('#emotion-dialog-title').textContent=button.dataset.label;dialog.dataset.kind=isActivity?'activity':'image';expanded.classList.toggle('activity',isActivity);const image=document.createElement('img');image.src='soul-emotion/assets/'+button.dataset.image;image.alt=button.dataset.label;expanded.replaceChildren(image);expanded.scrollTop=0;dialog.showModal();document.querySelector('#emotion-close-dialog').focus()}));
+document.querySelector('#emotion-close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close()});dialog.addEventListener('close',()=>{expanded.replaceChildren();returnFocus?.focus()});
+})();
